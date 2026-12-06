@@ -20,7 +20,7 @@ const mobileVersions = await parseObsidianVersions(
 );
 if (env.CI) {
     // Print the resolved Obsidian versions to use as the workflow cache key
-    // (see .github/workflows/test.yaml)
+    // (see .github/workflows/test.yml)
     console.log("obsidian-cache-key:", JSON.stringify([desktopVersions, mobileVersions]));
 }
 

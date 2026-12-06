@@ -1,5 +1,3 @@
-# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
-name: Release
 # Create a release when a new version tag is created
 # You can trigger this like so:
 #     npm version patch
@@ -7,6 +5,8 @@ name: Release
 #     git push
 #     git push origin tag <tag>
 # See also: https://docs.obsidian.md/Plugins/Releasing/Release+your+plugin+with+GitHub+Actions
+name: Release Obsidian plugin
+
 on:
   push:
     tags: ["*.*.*"]
@@ -15,41 +15,38 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      id-token: write
       contents: write
+      id-token: write
       attestations: write
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v7
+      - name: Use Node.js
+        uses: actions/setup-node@v7
         with:
-          node-version: "24.x"
+          node-version: 24
+          cache: 'npm'
 
-      - name: Build
+      - name: Build plugin
         run: |
           npm ci
           npm run build
 
-      - name: Generate artifact attestation
+      - name: Attest build provenance
         uses: actions/attest@v4
         with:
           subject-path: |
             main.js
             manifest.json
-            styles.css
+            ${{ hashFiles('styles.css') != '' && 'styles.css' || '' }}
 
-      - name: Release
+      - name: Create release
         run: |
-          TAG="${GITHUB_REF#refs/tags/}"
+          tag="${GITHUB_REF#refs/tags/}"
 
-          if [ -e styles.css ]; then
-              FILES="main.js manifest.json styles.css"
-          else
-              FILES="main.js manifest.json"
-          fi
-
-          gh release create "$TAG" \
-            --title="$TAG" \
-            $FILES
+          gh release create "$tag" \
+            --title="$tag" \
+            --draft \
+            main.js manifest.json ${{ hashFiles('styles.css') != '' && 'styles.css' || '' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

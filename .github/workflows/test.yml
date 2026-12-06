@@ -1,11 +1,10 @@
-# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 name: Test
 on:
   push:
     branches: ["main"]
   pull_request:
     branches: ["main"]
-  # Allow triggering the workflow manually and in check_for_new_obsidian.yaml
+  # Allow triggering the workflow manually and in check_for_new_obsidian.yml
   workflow_dispatch:
 
 permissions: {}
