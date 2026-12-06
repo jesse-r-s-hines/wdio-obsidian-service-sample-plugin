@@ -142,14 +142,15 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
   
-      - name: AVD cache
-        id: avd-cache
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.android/avd/*
-            ~/.android/adb*
-          key: avd-${{ matrix.android-api-level }}-${{ matrix.android-profile }}
+      # Enabling this can speed things up, but can make the workflow flaky
+      # - name: AVD cache
+      #   id: avd-cache
+      #   uses: actions/cache@v6
+      #   with:
+      #     path: |
+      #       ~/.android/avd/*
+      #       ~/.android/adb*
+      #     key: avd-${{ matrix.android-api-level }}-${{ matrix.android-profile }}
 
       - name: run android tests
         uses: reactivecircus/android-emulator-runner@v2
