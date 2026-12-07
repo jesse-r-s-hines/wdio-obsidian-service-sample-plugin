@@ -1,4 +1,3 @@
-<!-- [![Test](https://github.com/ORG/REPO/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/ORG/REPO/actions/workflows/test.yaml) -->
 # WDIO Obsidian Service Sample Plugin
 
 This is a sample Obsidian plugin with unit and end-to-end tests set up using [WebdriverIO](https://webdriver.io/), [Mocha](https://mochajs.org), and [wdio-obsidian-service](https://jesse-r-s-hines.github.io/wdio-obsidian-service/wdio-obsidian-service/README.html). It also has GitHub actions to run the tests.
@@ -46,20 +45,20 @@ CLI docs [here](https://jesse-r-s-hines.github.io/wdio-obsidian-service/obsidian
 This sample has GitHub workflows already set up so you can end-to-end test your plugin automatically on PRs!
 
 ### Test Workflow
-The [test](./.github/workflows/test.yaml) workflow runs the unit and e2e tests on pushes and PRs.
+The [test](./.github/workflows/test.yml) workflow runs the unit and e2e tests on pushes and PRs.
 
 #### Setting up Secrets
 Obsidian insider versions require authentication to download, so if you want to test beta versions, you'll need to have an Obsidian account with Catalyst. Just add your credentials to GitHub secrets as `OBSIDIAN_EMAIL` and `OBSIDIAN_PASSWORD`. 2FA needs to be disabled.
 
-Note that workflows triggered by fork PRs won't have access to GitHub secrets and so only in-repo PRs and tests triggered by [check_for_new_obsidian](./.github/workflows/check_for_new_obsidian.yaml) will test against Obsidian beta versions.
+Note that workflows triggered by fork PRs won't have access to GitHub secrets and so only in-repo PRs and tests triggered by [check_for_new_obsidian](./.github/workflows/check_for_new_obsidian.yml) will test against Obsidian beta versions.
 
 ### Lint Workflow
 Lints the plugin using [ESLint](https://eslint.org) and the official [Obsidian ESLint plugin](https://github.com/obsidianmd/eslint-plugin).
 
 ### Check for new Obsidian
-The [check_for_new_obsidian](./.github/workflows/check_for_new_obsidian.yaml) workflow checks daily if there is a new Obsidian version. If so, it re-runs the [test](./.github/workflows/test.yaml) workflow against the new Obsidian version. If you've set up Obsidian Catalyst credentials (see below) the workflow will also test against the latest Obsidian beta, letting you catch any issues early.
+The [check_for_new_obsidian](./.github/workflows/check_for_new_obsidian.yml) workflow checks daily if there is a new Obsidian version. If so, it re-runs the [test](./.github/workflows/test.yml) workflow against the new Obsidian version. If you've set up Obsidian Catalyst credentials (see below) the workflow will also test against the latest Obsidian beta, letting you catch any issues early.
 
-GitHub can be a bit finicky about scheduled workflows. If you fork this repo or use it as a template, you may need to manually enable the `check_for_new_obsidian.yaml` workflow in the Actions tab before it will actually start the schedule.
+GitHub can be a bit finicky about scheduled workflows. If you fork this repo or use it as a template, you may need to manually enable the `check_for_new_obsidian.yml` workflow in the Actions tab before it will actually start the schedule.
 
 ### Release Workflow
 To create a new plugin release, just run
@@ -68,4 +67,4 @@ npm version <new-version-number>
 git push
 git push origin tag <new-version-number>
 ```
-This will trigger the [release](./.github/workflows/release.yaml) workflow and create a release. You can then go into GitHub releases and write your release notes.
+This will trigger the [release](./.github/workflows/release.yml) workflow and create a release. You can then go into GitHub releases and write your release notes.

@@ -1,11 +1,10 @@
-# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 name: Test
 on:
   push:
     branches: ["main"]
   pull_request:
     branches: ["main"]
-  # Allow triggering the workflow manually and in check_for_new_obsidian.yaml
+  # Allow triggering the workflow manually and in check_for_new_obsidian.yml
   workflow_dispatch:
 
 permissions: {}
@@ -26,9 +25,9 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "24.x"
           cache: 'npm'
@@ -56,7 +55,7 @@ jobs:
           OBSIDIAN_PASSWORD: ${{ secrets.OBSIDIAN_PASSWORD }}
 
       - name: Cache Obsidian
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .obsidian-cache
           key: obsidian-cache-${{ matrix.os }}-${{ hashFiles('obsidian-versions-lock.txt') }}
@@ -112,9 +111,9 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24.x
           cache: 'npm'
@@ -132,7 +131,7 @@ jobs:
           OBSIDIAN_PASSWORD: ${{ secrets.OBSIDIAN_PASSWORD }}
 
       - name: Cache .obsidian-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .obsidian-cache
           key: obsidian-cache-android-${{ hashFiles('obsidian-versions-lock.txt') }}
@@ -143,14 +142,15 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
   
-      - name: AVD cache
-        id: avd-cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.android/avd/*
-            ~/.android/adb*
-          key: avd-${{ matrix.android-api-level }}-${{ matrix.android-profile }}
+      # Enabling this can speed things up, but can make the workflow flaky
+      # - name: AVD cache
+      #   id: avd-cache
+      #   uses: actions/cache@v6
+      #   with:
+      #     path: |
+      #       ~/.android/avd/*
+      #       ~/.android/adb*
+      #     key: avd-${{ matrix.android-api-level }}-${{ matrix.android-profile }}
 
       - name: run android tests
         uses: reactivecircus/android-emulator-runner@v2

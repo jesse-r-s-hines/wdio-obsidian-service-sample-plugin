@@ -40,7 +40,7 @@ export const config: WebdriverIO.Config = {
         'appium:avd': "obsidian_test",
         // set noReset to true for faster tests, wdio-obsidian-service will handle resetting Obsidian when needed
         'appium:noReset': true,
-        'appium:adbExecTimeout': 60 * 1000,
+        'appium:adbExecTimeout': 2 * 60 * 1000,
         'wdio:obsidianOptions': {
             plugins: ["."],
             vault: "test/vaults/simple",

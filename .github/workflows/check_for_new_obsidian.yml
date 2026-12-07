@@ -1,4 +1,3 @@
-# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 name: Check for new Obsidian
 # Schedule to trigger test workflow whenever there's a new Obsidian version
 # If you set up Obsidian Catalyst secrets, this will test against the Obsidian beta versions
@@ -14,13 +13,13 @@ on:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     permissions:
       actions: write
     steps:
       - name: "Check if there's a new Obsidian version"
         id: check
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             // Get timestamp of the latest Obsidian version (wdio-obsidian-service uses this
@@ -49,10 +48,9 @@ jobs:
                 console.log("New Obsidian version found, triggering tests.")
                 await github.rest.actions.createWorkflowDispatch({
                     owner: context.repo.owner, repo: context.repo.repo,
-                    workflow_id: "test.yaml",
+                    workflow_id: "test.yml",
                     ref: "main",
                 });
             } else {
                 console.log("No new Obsidian version.")
             }
-
